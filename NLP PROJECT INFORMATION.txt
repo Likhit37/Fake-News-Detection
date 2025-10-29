@@ -1,0 +1,520 @@
+NLP PROJECT INFORMATION
+
+We are doing 'Fake News Detection'
+
+1. Firstly we scraped the raw data from the web
+Web-scrap raw article data and re-format it into a pandas data structure 
+Extracting useful features from the raw data 
+Using the features, try different supervised learning to detect fake news
+true news from nytimes,bbc,npr.org,reuters,apnews,cnn,foxnews,
+
+Fake news from Bighairynews,bizstandardnews,Cap-news,ddsnewstrend,Dailyheadlines.
+
+We got only some data from scraping so we merged this data with already existing true fake news dataset from kaggle. 
+so finally the dataset shape is (45000, 5) including true news  and fake news.
+features - title	text	subject	 date label
+
+2. Used NLP Preprocessing Techniques - Lowercase, Remove URLs, Remove HTML, Remove punctuation, Remove numbers, Remove extra whitespace, Tokenize and remove stopwords, Lemmatization.
+Then we plotted, 
+Data Visualization - Count of Fake (0) and Real (1)
+Word Count per Article
+Fake and True News Cloud
+
+Then we used 
+Chi2 Square
+Let's extract important features using Chi2 Square statistics and visualize the most important ones. The important features would further aid during the process of feature engineering.
+
+Fit & Transform data using Tfidf Vectorizer
+Important Chi2 features
+Top terms for Fake News:
+['gop' 'fact' 'north korea' 'america' 'state' 'government' 'eu' 'black'
+ 'know' 'north' 'korea' 'like' 'china' 'washington reuters' 'video'
+ 'hillary' 'minister' 'image' 'reuters' 'said']
+
+Top terms for Real News:
+['told cbs' 'track' 'trump looking' 'hemisphere' 'european nation'
+ 'balcony' 'house floor' 'trump chance' 'explicit' 'core' 'collect'
+ 'rebel force' 'agreed pay' 'dense' 'sunday afternoon' 'glasgow'
+ 'win democratic' 'alarm bell' 'arrested suspicion' 'people year']
+
+Logistic Regression Classical model to find best k features
+After visualizing important features, let's run a basic Logistic Regression classical model with varying number of features to find out best k features using Sklearn SelectKBest method.
+Plotted Accuracy vs K best features
+
+PCA Visualization
+Let's visualize data using Principal Components Analysis and reduce texts (TF-IDF vectors) into the lower dimensions to explain variance of different components.
+In the above graph, the red line represents the cumulative sum of explained variance and the blue line represents the explained variance of each principal component.
+
+By looking at the graph above, the cumulative variance varies faster till 300 features and then becomes flat.
+
+It means that first 300 features explain the most variations (Principal Components) in a population of the dataset and thereafter the principal components contributes to the variance explanation almost equally and there's no point in reducing the dimensions after first 300. This can also be seen from the blue line, which is very close to a straight line in the bottom.
+
+
+t-SNE Visualization (on TF-IDF Features)
+Feature Engineering
+Basic Feature Extraction using Count Vectorizer
+Fit & Transform using Count Vectorizer
+Plot top 50 keywords - FAKE AND REAL
+
+plotted 
+Plot Fake & True News keyword frequency
+
+Advanced Feature Extraction using Count Vectorizer
+Trigram Feature Extraction + Model Validation
+Validation result for 10000 features
+
+Accuracy score: 95.11%
+
+Model accuracy:95.11% - Baseline accuracy:52.29%: Increase of 42.82%
+Overall Train and Prediction time: 1.13s
+------------------------------------------------------------------------------------------
+
+Confusion matrix of the Valid set
+
+
+	fake	true
+fake	4614	82
+true	357	3927
+
+====================================================================================================
+Validation result for 20000 features
+
+Accuracy score: 95.71%
+
+Model accuracy:95.71% - Baseline accuracy:52.29%: Increase of 43.42%
+Overall Train and Prediction time: 0.85s
+------------------------------------------------------------------------------------------
+
+Confusion matrix of the Valid set
+
+
+	fake	true
+fake	4630	66
+true	319	3965
+
+====================================================================================================
+Validation result for 30000 features
+
+Accuracy score: 96.00%
+
+Model accuracy:96.00% - Baseline accuracy:52.29%: Increase of 43.71%
+Overall Train and Prediction time: 0.96s
+
+N-Gram Visualization (Tri-grams)
+plotted top trigrams in Fake News , true News
+Validation result for 10000 features (TF-IDF Trigrams)
+
+Accuracy score: 95.28%
+
+Model accuracy:95.28% - Baseline accuracy:52.29%: Increase of 42.98%
+Overall Train and Prediction time: 0.27s
+------------------------------------------------------------------------------------------
+
+Confusion matrix of the Valid set
+
+
+	fake	true
+fake	4565	131
+true	293	3991
+
+====================================================================================================
+Validation result for 20000 features (TF-IDF Trigrams)
+
+Accuracy score: 95.68%
+
+Model accuracy:95.68% - Baseline accuracy:52.29%: Increase of 43.39%
+Overall Train and Prediction time: 0.92s
+------------------------------------------------------------------------------------------
+
+Confusion matrix of the Valid set
+
+
+	fake	true
+fake	4563	133
+true	255	4029
+
+====================================================================================================
+Validation result for 30000 features (TF-IDF Trigrams)
+
+Accuracy score: 95.84%
+
+Model accuracy:95.84% - Baseline accuracy:52.29%: Increase of 43.54%
+Overall Train and Prediction time: 1.75s
+------------------------------------------------------------------------------------------
+
+Confusion matrix of the Valid set
+
+
+	fake	true
+fake	4567	129
+true	245	4039
+
+====================================================================================================
+Validation result for 40000 features (TF-IDF Trigrams)
+
+Accuracy score: 95.88%
+
+Model accuracy:95.88% - Baseline accuracy:52.29%: Increase of 43.59%
+Overall Train and Prediction time: 0.60s
+
+Then trained  Logistic Regression baseline model
+Accuracy score: 84.55%
+
+Model accuracy:84.55% increased from 50.00%
+Overall Train and Prediction time: 18.03s
+Plotted Precisions and Recall Scores as a function, Precision and Recall curve , ROC curve
+
+Then we did a Classifier Comparison
+After fitting our train dataset on Logistic Regression, you can run a general Classifier Comparison module containing sklearn classifers with vanilla configurations.
+classifiers = [
+        DecisionTreeClassifier(),
+        RandomForestClassifier(),
+        KNeighborsClassifier(3),
+        SVC(probability=True),
+        MLPClassifier(),
+        AdaBoostClassifier(),
+        GradientBoostingClassifier(),
+        MultinomialNB(),
+        XGBClassifier()]
+
+	1_Iteration	2_Iteration	3_Iteration	avg
+SVC	87.50	87.50	87.50	87.50
+AdaBoostClassifier	87.15	86.97	86.92	87.01
+MultinomialNB	85.98	86.75	85.93	86.22
+XGBClassifier	85.48	85.50	85.60	85.53
+GradientBoostingClassifier	85.20	85.35	85.70	85.42
+KNeighborsClassifier	84.52	85.03	85.20	84.92
+DecisionTreeClassifier	84.65	84.83	84.67	84.72
+MLPClassifier	84.78	84.23	85.13	84.72
+RandomForestClassifier	84.18	84.47	84.27	84.31
+
+1_Iteration	2_Iteration	3_Iteration	avg
+MultinomialNB	75.57	76.31	75.71	75.87
+AdaBoostClassifier	69.60	66.89	68.93	68.47
+KNeighborsClassifier	65.53	66.10	67.21	66.28
+XGBClassifier	64.18	61.21	64.04	63.14
+MLPClassifier	61.68	62.63	62.48	62.26
+RandomForestClassifier	61.75	61.41	60.96	61.37
+GradientBoostingClassifier	61.22	59.03	62.84	61.03
+DecisionTreeClassifier	58.43	58.78	56.57	57.93
+SVC	46.67	46.67	46.67	46.67
+
+Then plotted best classifiers
+
+After that we did Cross Validation
+Now we will use cross validation method with 5 n_splits for averaging the scores and plot different learning curves against number of samples.
+HyperOpt Optimization
+Now we will find the best alpha parameter for Naive Bayes. Hence let's visualize the universe to be explored during HyperOpt optimization.
+
+Metrices Table
+Model	Accuracy	F1	Precision	Recall
+Naive Bayes	87	88	89	87
+XGB	84	84	83	84
+LSTM with pre-trained FastText Embeddings	87	87	87	87
+
+Rule based method 
+BoW Vectorization ---
+bow_vectorizer = CountVectorizer(max_features=5000, stop_words='english')
+X_train_bow = bow_vectorizer.fit_transform(X_train)
+X_val_bow = bow_vectorizer.transform(X_val)
+
+# --- 2. Simple Rule-based classifier based on keyword counts ---
+
+# Define fake and true keywords manually
+fake_keywords = ["click", "shocking", "breaking", "unbelievable", "truth", "fake", "rumor"]
+true_keywords = ["report", "analysis", "government", "official", "study", "data", "confirmed"]
+
+def simple_keyword_predict(texts):
+    preds = []
+    for text in texts:
+        fake_count = sum(word in text.lower() for word in fake_keywords)
+        true_count = sum(word in text.lower() for word in true_keywords)
+        preds.append(0 if fake_count > true_count else 1)
+    return np.array(preds)
+
+# Predict
+y_pred_rule = simple_keyword_predict(X_val)
+
+Accuracy Score: 51.20%
+F1 Score: 48.52%
+AUC Score: 51.07%
+
+then plotted ROC Curve - Logistic Regression (Trigram + Lesk), Precision-Recall Curve - Logistic Regression (Trigram + Lesk
+Also plotted Model Performance Comparsion - trigram only and tirgram + lesk
+
+Forget to mention
+also plotted N-Gram Visualization (Tri-grams): top trigrams in fake news and Real news.
+
+
+
+
+I also Implemented BERT Model
+Objective - To develop a solution which
+detects if a given news is Fake or Real.
+For our solution we will be using BERT model to develop Fake News or Real News Classification Solution.
+
+We achieved an accuracy of 95+ % on test set, and a remarkable AUC by a standalone BERT Model. More improvements could be done with better tuning, and training for longer time. In cloud settings like Google Cloud(with larger GPUs) or AWS infra. But improvement is a continuous process :)
+
+We build an MVP with BERT Stand-alone model
+
+We can Also use, BERT (as an embedder) + LSTM model to build this solution.
+
+Above figure shows the Kind of model we will be building in developing our solution.
+
+model, TF core comes is usually very useful, and for quicker prototyping we can go for
+Keras or TF2.0 which is keras style.
+
+I chose to go with Tensorflow 2.0 for BERT TF.2.0 model for classification
+
+then plotted Word Count histogram
+in real news
+We can see from the above graph that most real news are within 1000 words, and the distribution of word count is skewed to the right
+in fake news
+As for the fake news, we see some outliers from above figure, making it hard to intepret, so we plot it again below with outlier (news that has more than 20,000 words) removed.
+We can see the word count distribution of fake news are more skewed, most of the news have words below 500.
+
+TopK Word Proportion
+Next we would like to see the topk word proportion of the real/fake news. In other words, we like to see how many of the words used in the news are from the top 10 common words, top 100, and so on. The reason to do so is that we suppose fake news are machine generated and it use many high frequency words comparing to real news.
+
+Long Document Preprocessing
+Since BERT algorithm can only accept sentence length up to 512 words, we need to preprocess our data (long news) in order to feed in to the algorithm. To do so, we follow the idea from this paper and segment each of the text into multiple subtext of no longer than 150 words. The subtexts will have some overlapping, specifically, the last 30 words for first subtext will be the first 30 words of the second subtext.
+
+data augmentation
+The training set now has 5621 subtexts extracted from 1280 texts.
+The validation set now has 1305 subtexts extracted from 320 texts.
+The testing set now has 1568 subtexts extracted from 400 texts.
+
+Building BERT Model
+First we like to load the pretrained weight of BERT and finetune it. The source of pretrained weights is called uncased_L-12_H-768_A-12. Since Because tf.train.load_checkpoint limitation requiring list permissions on the google storage bucket, we perform a tweak below to copy the pre-trained BERT weights locally.
+
+Next we preprocess our original text into input features BERT can read. The process is basically tokenizing and coverting our original text into token ids that can be read by the algorithm. The words are tokenized base on the vocabulary dictionary it pretrained on(about 30,000 words), and unknown words are breaken down into smaller words contained in the dictionary. Maximum sequence length are also specified so we can pad all sequence into the same length. Note: The final sequence length would be larger than specified since BERT tokenizer will break unknown words into multiple small known words
+
+Model: "model"
+_________________________________________________________________
+Layer (type)                 Output Shape              Param #   
+=================================================================
+input_ids (InputLayer)       [(None, 319)]             0         
+_________________________________________________________________
+bert (BertModelLayer)        (None, 319, 768)          108890112 
+_________________________________________________________________
+lambda (Lambda)              (None, 768)               0         
+_________________________________________________________________
+dropout (Dropout)            (None, 768)               0         
+_________________________________________________________________
+dense (Dense)                (None, 2)                 1538      
+=================================================================
+Total params: 108,891,650
+Trainable params: 108,891,650
+Non-trainable params: 0
+
+Model Evaluation
+Evaluation Observations:
+
+We can see that we have about ~ aapprox 96.0 % accuracy for training set and about 95.40 % accuracy for our validation set. This seems to be good, however, there are two more things we should do.
+
+The prediction is on the augumented test set, but we care more about the prediction on original text. Therefore, for each original text, we should average the probabily of each subtexts and obtain final prediction for that piece of news.
+
+Other metrics such as AUC to get a more thorough evaluation of our model.
+
+Also plotted False Positive Rate')
+plt.ylabel('True Positive Rate')
+plt.title('Receiver operating characteristic for original test set'
+
+Orignal test accuracy is  0.975
+Orignal test auc is  0.9945999999999999
+Orignal test precision is  0.975
+Orignal test recall is  0.975
+Orignal test f1 score is  0.975
+
+after that
+Predicting on a New Text- "NEWS"
+The goal of building model is to predict new coming instances. Below is a function to load the model checkpoint and predict result of input document. Please run everything before Model Training section in the notebook.
+
+HOW TO PREDICT ?-
+
+I - via SAVED MODEL (If you dont want to train model again)
+
+If you wish to predict from the already saved model,
+Please keep the model ('bert.h5') in mounted google drive
+Replace the path of the mounted model in SAVED_MODEL variable value in the below code snippet.
+II - New Trained Model (If you ran all code blocks)
+
+If you have again run all the code blocks.
+Please simply replace the SAVED_MODEL value with 'bert.h5'
+Because after training the model will be saved with that name in current path.
+
+---NEWS -----------------------
+Elena Malysheva, the famous Russian presenter and presenter, has shed some nutrients that can boost the body's immunity to fight infection with the Corona virus.
+World - Europe
+During one of her televised medical programs, Malysheva said: "Food products that contain large amounts of zinc are necessary to activate the so-called killer cells in the body. These cells, according to doctor Andre Prodius, are tasked with killing other cells infected with the virus."
+The doctor indicated that a person can get this important component from different foods such as shellfish, oats and corn flakes.
+According to Malysheva, the elderly with diabetes are among the most at risk of corona, due to the symptoms that may cause zinc deficiency in their bodies, which may affect the work of their immune system.
+The doctor advised those suffering from cardiovascular diseases and cancer patients to add the Brazilian nuts to their diet as it contains selenium, which is considered an anti-oxidant and an important component to strengthen the immune system.
+She also stressed the need to drink more water, especially for the elderly, and she explained that dehydration and lack of fluids helps increase the concentration of viruses and germs in the body.
+
+---------------- PREDICTION RESULTS --------------
+The predicted probability of news being FAKE is  0.99984276
+CLASSIFICATION : The predicted label of news is  FAKE
+
+
+
+
+in this project i also implemented LSTM with glove embeddings
+before implementation 
+we plotted frequency plot of  top stopwords and also Frequency plot of top non stopwords
+unique tokens plot - Fake news has a lot more different tokens than the real ones, this was to be expected assuming that inside the fake there are twitters where people use, abbreviations , slang word and language addictions in non-formal writing.
+
+I believe it is interesting to observe the occurrence of words that do not exist in the English language to see the difference between true and false news.
+
+Also plotted 
+Not exist - Words are misspelled (not present in english dictionary).
+
+Exist - Present in english dictionary.
+
+More than 70% of the words in the news fakes were not found in the dictionary used for verification, it is important to make it clear that it is not a perfect dictionary but that it already brings this section that many words are really misspelled
+
+plotted Bar plot - Subject
+Pie chart - Authors
+
+ dataset consists of the following tags-
+geo = Geographical Entity
+org = Organization
+per = Person
+gpe = Geopolitical Entity
+tim = Time indicator
+art = Artifact
+eve = Event
+nat = Natural Phenomenon
+Named Entity Recognition (NER) with SpaCy
+
+Sentence is:  Kremlin: U.S. to blame for no Putin-Trump bilateral meeting in Vietnam
+Kremlin ORG : U.S. GPE to blame for no Putin PERSON - Trump PERSON bilateral meeting in Vietnam GPE
+
+Sentence is:   Harvard Law Professor Calls For Electoral College To Dump Trump
+Harvard ORG Law Professor Calls For Electoral College To Dump Trump
+
+Sentence is:  Spain conducting 'coup' in Catalonia: regional parliament speaker
+Spain GPE conducting 'coup' in Catalonia GPE : regional parliament speaker
+
+Sentence is:   BREAKING: Republicans Susan Collins And Lisa Murkowski Will Vote No On Betsy DeVos
+BREAKING: Republicans NORP Susan Collins PERSON And Lisa Murkowski PERSON Will Vote No On Betsy DeVos PERSON
+
+Sentence is:  "Nobody stood with the Kurds" says bitter Barzani
+"Nobody stood with the Kurds NORP " says bitter Barzani PERSON
+
+Sentence is:   The Kremlin said on Sunday that inflexibility on the part of the United States was to blame for the lack of a bilateral meeting  between Russia s President Vladimir Putin and U.S. President Donald Trump during a summit in Vietnam. Trump and Putin met briefly on the sidelines of the Asia-Pacific Economic Cooperation summit in Vietnam on Saturday and agreed on a joint statement supporting a political solution for Syria, but did not hold substantive bilateral talks.  Unfortunately the American side did not offer any alternatives despite all efforts of our Russian colleagues. There was only one time offered that was convenient for the American side, and only one place offered, which had already been rented by the Americans,  Kremlin spokesman Dmitry Peskov was quoted as saying by the RIA news agency.  The Americans showed no flexibility, and unfortunately did not offer any other alternative proposals. That is why the meeting could not happen,  Peskov added. Putin himself said on Saturday the lack of a bilateral meeting with Trump in Vietnam was due to both leaders  schedules and protocol obstacles that their teams had been unable to  overcome. Allegations that Trump s election campaign colluded with Moscow last year to turn voters away from Democratic candidate Hillary Clinton have hampered the president s efforts to improve frosty U.S.-Russian relations. Putin renewed his denial of the allegations during his brief meeting with Trump on Saturday. Trump has previously said the accusations of collusion were a hoax. 
+The Kremlin ORG said on Sunday DATE that inflexibility on the part of the United States GPE was to blame for the lack of a bilateral meeting between Russia GPE s President Vladimir Putin PERSON and U.S. GPE President Donald Trump PERSON during a summit in Vietnam GPE . Trump PERSON and Putin PERSON met briefly on the sidelines of the Asia-Pacific Economic Cooperation ORG summit in Vietnam GPE on Saturday DATE and agreed on a joint statement supporting a political solution for Syria GPE , but did not hold substantive bilateral talks. Unfortunately the American NORP side did not offer any alternatives despite all efforts of our Russian NORP colleagues. There was only one time offered that was convenient for the American NORP side, and only one CARDINAL place offered, which had already been rented by the Americans NORP , Kremlin ORG spokesman Dmitry Peskov PERSON was quoted as saying by the RIA ORG news agency. The Americans NORP showed no flexibility, and unfortunately did not offer any other alternative proposals. That is why the meeting could not happen, Peskov PERSON added. Putin PERSON himself said on Saturday DATE the lack of a bilateral meeting with Trump LOC in Vietnam GPE was due to both leaders schedules and protocol obstacles that their teams had been unable to overcome. Allegations that Trump LOC s election campaign colluded with Moscow GPE last year DATE to turn voters away from Democratic NORP candidate Hillary Clinton PERSON have hampered the president s efforts to improve frosty U.S.-Russian relations. Putin PERSON renewed his denial of the allegations during his brief meeting with Trump PERSON on Saturday DATE . Trump PERSON has previously said the accusations of collusion were a hoax.
+
+also plotted NER types PLOT
+top 20 person plot 
+top 20 organization plot
+
+Also did N gram exploration 
+To analyse the text column we will be extracting the N-Gram features.
+
+N-grams are used to describe the number of words used as observation points, e.g., unigram means singly-worded, bigram means 2-worded phrase, and trigram means 3-worded phrase. Here is a nice way to understand this
+
+In order to do this, we will use scikit-learn’s CountVectorizer function. The Scikit-Learn's CountVectorizer provides a simple way to both tokenize a collection of text documents and build a vocabulary of known words, but also to encode new documents using that vocabulary.
+
+plotted Bi-Gram, TriGram
+Apply padding
+Why we use padding=pre ?
+
+Answer :
+
+Commonly in RNN's, we take the final output or hidden state and use this to make a prediction (or do whatever task we are trying to do).
+
+If we send a bunch of 0's to the RNN before taking the final output (i.e. 'post' padding as you describe), then the hidden state of the network at the final word in the sentence would likely get 'flushed out' to some extent by all the zero inputs that come after this word.
+
+So intuitively, this might be why pre-padding is more popular/effective
+
+Apply padding
+Why we use padding=pre ?
+
+Answer :
+
+Commonly in RNN's, we take the final output or hidden state and use this to make a prediction (or do whatever task we are trying to do).
+
+If we send a bunch of 0's to the RNN before taking the final output (i.e. 'post' padding as you describe), then the hidden state of the network at the final word in the sentence would likely get 'flushed out' to some extent by all the zero inputs that come after this word.
+
+So intuitively, this might be why pre-padding is more popular/effective
+
+Introduction to GloVe
+GloVe method is built on an important idea, You can derive semantic relationships between words from the co-occurrence matrix.
+
+It learn the semantics not only from context words from the sentence but it learns the semantics from the global context.
+Global Vectors for words representation (GloVe) is provided by Stanford. 
+They provided various models from 25, 50, 100, 200 to 300 dimensions based on 2, 6, 42, 840 billion tokens
+Team used word-to-word co-occurrence to build this model. In other words, if two words co-occur many times,
+it means they have some linguistic or semantic similarity.
+
+ architecture of model
+Keras Sequential Models
+
+The Sequential model API is a way of creating deep learning models where an instance of the Sequential class is created and model layers are created and added to it.
+
+The Sequential model API is great for developing deep learning models in most situations, but it also has some limitations.
+
+For example, it is not straightforward to define models that may have multiple different input sources, produce multiple output destinations or models that re-use layers.
+
+Keras Functional Models
+
+The Keras functional API provides a more flexible way for defining models.
+
+It specifically allows you to define multiple input or output models as well as models that share layers. More than that, it allows you to define ad hoc acyclic network graphs.
+
+Models are defined by creating instances of layers and connecting them directly to each other in pairs, then defining a Model that specifies the layers to act as the input and output to the model.
+
+Embedding layer
+The Embedding layer is initialized with random weights and will learn an embedding for all of the words in the training dataset.
+
+It is a flexible layer that can be used in a variety of ways, such as:
+
+It can be used alone to learn a word embedding that can be saved and used in another model later.
+
+It can be used as part of a deep learning model where the embedding is learned along with the model itself.
+
+It can be used to load a pre-trained word embedding model, a type of transfer learning
+
+Building Bidirectional LSTM Architecture
+This model is actually trained on 9 epochs, because during 1st time due to overusage of RAM, session was crashed so i downloaded the checkpoints for 4 epoch. then again train the model with 5 epochs.
+
+plotted Plot training and validation accuracy per epoch, training and validation loss per epoch
+
+accuracy : 99.14%
+
+Testing
+Donald Trump was born in Pakistan as Dawood Ibrahim Khan New Delhi: A video has gone viral showing a Pakistani anchor claiming that US President-elect Donald Trump was born in Pakistan and not in the United States of America.  The report further alleged that Trump's original name is Dawood Ibrahim Khan. In the video, the Neo News anchor elaborated on Trump's journey from North Waziristan to England and then finally to Queens, New York.  Neo news had cited tweets and a picture on social media to back its claim. The video was broadcast last month but went viral after Trump’s election victory on November 8.
+
+result
+
+
+Fake : 0 and Real : 1
+
+Input text :  Donald Trump was born in Pakistan as Dawood Ibrahim Khan New Delhi: A video has gone viral showing a Pakistani anchor claiming that US President-elect Donald Trump was born in Pakistan and not in the United States of America.  The report further alleged that Trump's original name is Dawood Ibrahim Khan. In the video, the Neo News anchor elaborated on Trump's journey from North Waziristan to England and then finally to Queens, New York.  Neo news had cited tweets and a picture on social media to back its claim. The video was broadcast last month but went viral after Trump’s election victory on November 8.
+
+----------------------------------------------------------------------------------------------------
+
+Input text is FAKE
+
+
+I also implemented  Roberta model
+Classification Metrics
+The Matthews correlation coefficient (MCC), instead, is a more reliable statistical rate which produces a high score only if the prediction obtained good results in all of the four confusion matrix categories (true positives, false negatives, true negatives, and false positives), proportionally both to the size of positive elements and the size of negative elements in the dataset.
+
+Matthews correlation coefficient (MCC) : 0.9653017039310858
+True positive : 199
+True negative : 194
+False positive : 6
+False negative : 1
+Eval Loss : 0.38647500295364806
+
+testing the model
+# Make predictions with the model
+sample = "Chinese President Xi Jinping on Friday offered help to India in the fight against the coronavirus pandemic, Chinese state media reported. According to China's state media agency Xinhua, President Xi Jinping also "extended condolences" to Prime Minister Narendra Modi over the Covid-19 pandemic in India. President Xi Jinping sent a message of condolences to Indian Prime Minister Narendra Modi over the Covid-19 pandemic in the country, Xinhua reported. In his message, President Xi Jinping said China is "willing to strengthen" anti-pandemic cooperation with India, and provide support and help. This development comes amid strained relations between India and China for nearly a year over the standoff in Eastern Ladakh and violent clashes between the two sides. India is currently reeling under the second wave of coronavirus infections and has been consistently recording over 3,00,000 new cases every day. The death too has mounted as hospitals are facing an acute shortage of oxygen-supported beds, ICU beds, ventilators and medical oxygen. Chinese Ambassador to India, Sun Weidong in a series of tweets said the Chinese President has sent a message of sympathy to Prime Minister Narendra Modi. Chinese President Xi Jinping sends a message of sympathy to Indian Prime Minister Narendra Modi today. President Xi says, 'I am very concerned about the recent situation of Covid-19 pandemic in India. On behalf of the Chinese Government and people, as well as in my own name, I would like to express sincere sympathies to the Indian Government and people." 
+test_data = clean_txt(sample)
+predictions, raw_outputs = model.predict([test_data])
+
+
+Output: News is Real
+

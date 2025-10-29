@@ -1,0 +1,335 @@
+Results 
+
+Plots I have 
+
+1.Distribution of Fake and Real News
+2.Word Count Distribution
+3.Word Cloud Visualization
+4.TFIDF vectorizer initialized with max features & dimensionally reduced with chi2 afterwards
+5.t-SNE Visualization of Fake vs Real News (TF-IDF)
+6.Top 50 Keywords fake news
+7.top 50 keywords real news
+8.Fake vs True News tokens Frequency
+9.N gram Visulization
+10. Best Classifiers plot
+11. plot of  different scores
+Now we will use cross validation method with 5 n_splits for averaging the scores and plot different learning curves against number of samples. Cross validation class instance initialization, validation using 5 splits on XGB classifier
+12. HyperOpt Optimization- Plot different parameter's space distribution after sampling for n_samples
+13.Model Performance Comparison (Heatmap)
+14.plot_topK_distribution(Real and Fake News)
+15.BERT MODEL - Receiver operating characteristic for original test set plot
+16.Length of the text in real and fake news plot
+17. Plot of  top stopwords 
+18.Frequency plot of top non stopwords
+19. Unique tokens plot in real and fake news
+20. plot of Not exist - Words are misspelled (not present in english dictionary).
+Exist - Present in english dictionary.
+More than 70% of the words in the news fakes were not found in the dictionary used for verification, it is important to make it clear that it is not a perfect dictionary but that it already brings this section that many words are really misspelled.
+21.plot of Data distribution of fake and real data in terms of subject
+22. Density plot of fake news - We can also observe that 500 no. of words in news are more frequent then 1000 words. We can see from the above graph that most fake news are within 2000 words, and the distribution of word count is skewed to the right.
+23. Density plot of word count in real and fake news
+24.NER of some sentences
+Sentence is:  Kremlin: U.S. to blame for no Putin-Trump bilateral meeting in Vietnam
+Kremlin ORG : U.S. GPE to blame for no Putin PERSON - Trump PERSON bilateral meeting in Vietnam GPE
+
+Sentence is:   Harvard Law Professor Calls For Electoral College To Dump Trump
+Harvard ORG Law Professor Calls For Electoral College To Dump Trump
+
+Sentence is:  Spain conducting 'coup' in Catalonia: regional parliament speaker
+Spain GPE conducting 'coup' in Catalonia GPE : regional parliament speaker
+
+Sentence is:   BREAKING: Republicans Susan Collins And Lisa Murkowski Will Vote No On Betsy DeVos
+BREAKING: Republicans NORP Susan Collins PERSON And Lisa Murkowski PERSON Will Vote No On Betsy DeVos PERSON
+
+Sentence is:  "Nobody stood with the Kurds" says bitter Barzani
+"Nobody stood with the Kurds NORP " says bitter Barzani PERSON
+
+Sentence is:   The Kremlin said on Sunday that inflexibility on the part of the United States was to blame for the lack of a bilateral meeting  between Russia s President Vladimir Putin and U.S. President Donald Trump during a summit in Vietnam. Trump and Putin met briefly on the sidelines of the Asia-Pacific Economic Cooperation summit in Vietnam on Saturday and agreed on a joint statement supporting a political solution for Syria, but did not hold substantive bilateral talks.  Unfortunately the American side did not offer any alternatives despite all efforts of our Russian colleagues. There was only one time offered that was convenient for the American side, and only one place offered, which had already been rented by the Americans,  Kremlin spokesman Dmitry Peskov was quoted as saying by the RIA news agency.  The Americans showed no flexibility, and unfortunately did not offer any other alternative proposals. That is why the meeting could not happen,  Peskov added. Putin himself said on Saturday the lack of a bilateral meeting with Trump in Vietnam was due to both leaders  schedules and protocol obstacles that their teams had been unable to  overcome. Allegations that Trump s election campaign colluded with Moscow last year to turn voters away from Democratic candidate Hillary Clinton have hampered the president s efforts to improve frosty U.S.-Russian relations. Putin renewed his denial of the allegations during his brief meeting with Trump on Saturday. Trump has previously said the accusations of collusion were a hoax. 
+The Kremlin ORG said on Sunday DATE that inflexibility on the part of the United States GPE was to blame for the lack of a bilateral meeting between Russia GPE s President Vladimir Putin PERSON and U.S. GPE President Donald Trump PERSON during a summit in Vietnam GPE . Trump PERSON and Putin PERSON met briefly on the sidelines of the Asia-Pacific Economic Cooperation ORG summit in Vietnam GPE on Saturday DATE and agreed on a joint statement supporting a political solution for Syria GPE , but did not hold substantive bilateral talks. Unfortunately the American NORP side did not offer any alternatives despite all efforts of our Russian NORP colleagues. There was only one time offered that was convenient for the American NORP side, and only one CARDINAL place offered, which had already been rented by the Americans NORP , Kremlin ORG spokesman Dmitry Peskov PERSON was quoted as saying by the RIA ORG news agency. The Americans NORP showed no flexibility, and unfortunately did not offer any other alternative proposals. That is why the meeting could not happen, Peskov PERSON added. Putin PERSON himself said on Saturday DATE the lack of a bilateral meeting with Trump LOC in Vietnam GPE was due to both leaders schedules and protocol obstacles that their teams had been unable to overcome. Allegations that Trump LOC s election campaign colluded with Moscow GPE last year DATE to turn voters away from Democratic NORP candidate Hillary Clinton PERSON have hampered the president s efforts to improve frosty U.S.-Russian relations. Putin PERSON renewed his denial of the allegations during his brief meeting with Trump PERSON on Saturday DATE . Trump PERSON has previously said the accusations of collusion were a hoax.
+
+25. plot of Different NER types
+26. Bi gram, Tri gram frequency plot
+
+
+
+Results I Have
+1. Trigram Feature Extraction + Model Validation
+====================================================================================================
+Validation result for 10000 features
+
+Accuracy score: 95.11%
+
+Model accuracy:95.11% - Baseline accuracy:52.29%: Increase of 42.82%
+Overall Train and Prediction time: 1.13s
+------------------------------------------------------------------------------------------
+
+Confusion matrix of the Valid set
+
+
+	fake	true
+fake	4614	82
+true	357	3927
+
+====================================================================================================
+Validation result for 20000 features
+
+Accuracy score: 95.71%
+
+Model accuracy:95.71% - Baseline accuracy:52.29%: Increase of 43.42%
+Overall Train and Prediction time: 0.85s
+------------------------------------------------------------------------------------------
+
+Confusion matrix of the Valid set
+
+
+	fake	true
+fake	4630	66
+true	319	3965
+
+====================================================================================================
+Validation result for 30000 features
+
+Accuracy score: 96.00%
+
+Model accuracy:96.00% - Baseline accuracy:52.29%: Increase of 43.71%
+Overall Train and Prediction time: 0.96s
+------------------------------------------------------------------------------------------
+
+Confusion matrix of the Valid set
+
+
+	fake	true
+fake	4638	58
+true	301	3983
+
+
+2. Logistic Regression baseline model with Trigram Features
+Accuracy score: 84.55%
+
+Model accuracy:84.55% increased from 50.00%
+Overall Train and Prediction time: 18.03s
+-----------------------------------------------------------------------------------------
+
+
+Confusion matrix of the Seedlings Valid set
+
+
+fake	true
+fake	2329	191
+true	254	106
+
+
+Classification Report
+
+             precision    recall  f1-score   support
+
+       fake       0.90      0.92      0.91      2520
+       true       0.36      0.29      0.32       360
+
+avg / total       0.83      0.85      0.84      2880
+
+
+
+3. Accuracy of different classifiers
+	1_Iteration	2_Iteration	3_Iteration	avg
+SVC	87.50	87.50	87.50	87.50
+AdaBoostClassifier	87.15	86.97	86.92	87.01
+MultinomialNB	85.98	86.75	85.93	86.22
+XGBClassifier	85.48	85.50	85.60	85.53
+GradientBoostingClassifier	85.20	85.35	85.70	85.42
+KNeighborsClassifier	84.52	85.03	85.20	84.92
+DecisionTreeClassifier	84.65	84.83	84.67	84.72
+MLPClassifier	84.78	84.23	85.13	84.72
+RandomForestClassifier	84.18	84.47	84.27	84.31
+
+F1 Score of different classifiers
+1_Iteration	2_Iteration	3_Iteration	avg
+MultinomialNB	75.57	76.31	75.71	75.87
+AdaBoostClassifier	69.60	66.89	68.93	68.47
+KNeighborsClassifier	65.53	66.10	67.21	66.28
+XGBClassifier	64.18	61.21	64.04	63.14
+MLPClassifier	61.68	62.63	62.48	62.26
+RandomForestClassifier	61.75	61.41	60.96	61.37
+GradientBoostingClassifier	61.22	59.03	62.84	61.03
+DecisionTreeClassifier	58.43	58.78	56.57	57.93
+SVC	46.67	46.67	46.67	46.67
+
+
+Area under Curve (AUC) of different classifiers
+_Iteration	2_Iteration	3_Iteration	avg
+MultinomialNB	91.71	92.42	91.95	92.03
+AdaBoostClassifier	91.41	91.64	91.40	91.48
+XGBClassifier	90.89	91.30	91.63	91.27
+GradientBoostingClassifier	90.30	91.27	91.51	91.03
+MLPClassifier	89.47	89.87	89.83	89.73
+KNeighborsClassifier	86.64	85.51	86.20	86.12
+RandomForestClassifier	85.62	85.76	86.67	86.02
+SVC	86.39	82.92	85.54	84.95
+DecisionTreeClassifier	65.20	63.11	63.68	64.00
+
+
+4. Tree Parzen Estimator (algorithm = tpe.suggest)
+
+AUC as an evaluation metric
+Sampling space example
+{'alpha': 0.42}
+
+Best AUC score: 91.49
+Space Parameters
+{'alpha': 0.6900000000000001}
+
+Best AUC score: 91.53
+Space Parameters
+{'alpha': 0.17}
+
+Best AUC score: 91.54
+Space Parameters
+{'alpha': 0.07}
+
+Best AUC score: 91.54
+Space Parameters
+{'alpha': 0.05}
+
+
+The best parameteres discovered through HyperOpt tpe.suggest algorithm using AUC as an evaluation metric
+
+ {'alpha': 0.05}
+
+
+5. Results
+
+Rule based results
+# --- 1. BoW Vectorization ---
+bow_vectorizer = CountVectorizer(max_features=5000, stop_words='english')
+X_train_bow = bow_vectorizer.fit_transform(X_train)
+X_val_bow = bow_vectorizer.transform(X_val)
+
+# --- 2. Simple Rule-based classifier based on keyword counts ---
+
+# Define fake and true keywords manually
+fake_keywords = ["click", "shocking", "breaking", "unbelievable", "truth", "fake", "rumor"]
+true_keywords = ["report", "analysis", "government", "official", "study", "data", "confirmed"]
+
+def simple_keyword_predict(texts):
+    preds = []
+    for text in texts:
+        fake_count = sum(word in text.lower() for word in fake_keywords)
+        true_count = sum(word in text.lower() for word in true_keywords)
+        preds.append(0 if fake_count > true_count else 1)
+    return np.array(preds)
+
+# Predict
+y_pred_rule = simple_keyword_predict(X_val)
+
+Accuracy: 52.73%
+
+Classification Report:
+               precision    recall  f1-score   support
+
+           0       0.92      0.10      0.19      4696
+           1       0.50      0.99      0.67      4284
+
+    accuracy                           0.53      8980
+   macro avg       0.71      0.55      0.43      8980
+weighted avg       0.72      0.53      0.42      8980
+
+
+Model	Accuracy (%)	F1-Score (%)	AUC Score (%)	Training Time (s)
+0	Logistic Regression - BoW	99.62	99.60	99.62	3.17
+2	SVM - BoW	99.54	99.52	99.54	1.94
+3	LSTM - GloVe	99.03	98.98	99.02	1614.99
+1	Naive Bayes - BoW	94.67	94.42	94.66	
+
+Logistic Regression on TF-IDF features
+Accuracy Score: 98.65%
+
+Classification Report:
+               precision    recall  f1-score   support
+
+           0       0.99      0.98      0.99      4696
+           1       0.98      0.99      0.99      4284
+
+    accuracy                           0.99      8980
+   macro avg       0.99      0.99      0.99      8980
+weighted avg       0.99      0.99      0.99      8980
+
+Logistic Regression on GloVe embeddings
+
+Accuracy Score: 94.81%
+
+Classification Report:
+               precision    recall  f1-score   support
+
+           0       0.96      0.94      0.95      4696
+           1       0.94      0.96      0.95      4284
+
+    accuracy                           0.95      8980
+   macro avg       0.95      0.95      0.95      8980
+weighted avg       0.95      0.95      0.95      8980
+
+
+Metrices Table
+Model	Accuracy	F1	Precision	Recall
+Naive Bayes	87	88	89	87
+XGB	84	84	83	84
+LSTM with pre-trained FastText Embeddings	87	87	87	87
+
+
+BERT MODEL RESULTS
+Orignal test accuracy is  0.975
+Orignal test auc is  0.9945999999999999
+Orignal test precision is  0.975
+Orignal test recall is  0.975
+Orignal test f1 score is  0.975
+
+Predicting on a New Text- "NEWS" using bert
+
+----------------------NEWS -----------------------
+Elena Malysheva, the famous Russian presenter and presenter, has shed some nutrients that can boost the body's immunity to fight infection with the Corona virus.
+World - Europe
+During one of her televised medical programs, Malysheva said: "Food products that contain large amounts of zinc are necessary to activate the so-called killer cells in the body. These cells, according to doctor Andre Prodius, are tasked with killing other cells infected with the virus."
+The doctor indicated that a person can get this important component from different foods such as shellfish, oats and corn flakes.
+According to Malysheva, the elderly with diabetes are among the most at risk of corona, due to the symptoms that may cause zinc deficiency in their bodies, which may affect the work of their immune system.
+The doctor advised those suffering from cardiovascular diseases and cancer patients to add the Brazilian nuts to their diet as it contains selenium, which is considered an anti-oxidant and an important component to strengthen the immune system.
+She also stressed the need to drink more water, especially for the elderly, and she explained that dehydration and lack of fluids helps increase the concentration of viruses and germs in the body.
+
+---------------- PREDICTION RESULTS --------------
+The predicted probability of news being FAKE is  0.99984276
+CLASSIFICATION : The predicted label of news is  FAKE
+
+
+BiLSTM with Glove Model results
+plot of training and validation accuracy per epoch
+Plot training and validation loss per epoch
+accuracy : 99.14%
+
+Testing on BiLSTM with glove
+Input text :  	
+Donald Trump was born in Pakistan as Dawood Ibrahim Khan New Delhi: A video has gone viral showing a Pakistani anchor claiming that US President-elect Donald Trump was born in Pakistan and not in the United States of America.  The report further alleged that Trump's original name is Dawood Ibrahim Khan. In the video, the Neo News anchor elaborated on Trump's journey from North Waziristan to England and then finally to Queens, New York.  Neo news had cited tweets and a picture on social media to back its claim. The video was broadcast last month but went viral after Trump’s election victory on November 8.
+
+Fake : 0 and Real : 1
+
+Input text :  Donald Trump was born in Pakistan as Dawood Ibrahim Khan New Delhi: A video has gone viral showing a Pakistani anchor claiming that US President-elect Donald Trump was born in Pakistan and not in the United States of America.  The report further alleged that Trump's original name is Dawood Ibrahim Khan. In the video, the Neo News anchor elaborated on Trump's journey from North Waziristan to England and then finally to Queens, New York.  Neo news had cited tweets and a picture on social media to back its claim. The video was broadcast last month but went viral after Trump’s election victory on November 8.
+
+----------------------------------------------------------------------------------------------------
+
+Input text is FAKE
+
+
+
+Roberta Model Results
+Classification Metrics
+The Matthews correlation coefficient (MCC), instead, is a more reliable statistical rate which produces a high score only if the prediction obtained good results in all of the four confusion matrix categories (true positives, false negatives, true negatives, and false positives), proportionally both to the size of positive elements and the size of negative elements in the dataset.
+
+Matthews correlation coefficient (MCC) : 0.9653017039310858
+True positive : 199
+True negative : 194
+False positive : 6
+False negative : 1
+Eval Loss : 0.38647500295364806
+
+Prediction using Roberta
+input: Chinese President Xi Jinping on Friday offered help to India in the fight against the coronavirus pandemic, Chinese state media reported.According to China's state media agency Xinhua, President Xi Jinping also extended condolences to Prime Minister Narendra Modi over the Covid-19 pandemic in India. President Xi Jinping sent a message of condolences to Indian Prime Minister Narendra Modi over the Covid-19 pandemic in the country, Xinhua reported. In his message, President Xi Jinping said China is willing to strengthen anti-pandemic cooperation with India, and provide support and help. This development comes amid strained relations between India and China for nearly a year over the standoff in Eastern Ladakh and violent clashes between the two sides. India is currently reeling under the second wave of coronavirus infections and has been consistently recording over 3,00,000 new cases every day. The death too has mounted as hospitals are facing an acute shortage of oxygen-supported beds, ICU beds, ventilators and medical oxygen. Chinese Ambassador to India, Sun Weidong in a series of tweets said the Chinese President has sent a message of sympathy to Prime Minister Narendra Modi. Chinese President Xi Jinping sends a message of sympathy to Indian Prime Minister Narendra Modi today. President Xi says, 'I am very concerned about the recent situation of Covid-19 pandemic in India. On behalf of the Chinese Government and people, as well as in my own name, I would like to express sincere sympathies to the Indian Government and people.'''
+
+Output:
+News is Real
